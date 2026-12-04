@@ -1,0 +1,7 @@
+# Repo files that are not part of a site: left out of the release archive (git archive).
+README.md export-ignore
+CHANGELOG.md export-ignore
+LICENSE export-ignore
+renovate.json export-ignore
+.github export-ignore
+.gitattributes export-ignore

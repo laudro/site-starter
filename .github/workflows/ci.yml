@@ -1,0 +1,85 @@
+name: CI and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      # The build needs no real restaurant: these values only satisfy the env check.
+      - name: Build
+        run: pnpm build
+        env:
+          LAUDRO_API_URL: https://api.example.com/v1
+          LAUDRO_SITE_SECRET: build-only
+          LAUDRO_SITE_ID: 00000000-0000-4000-8000-000000000000
+          LAUDRO_WEBHOOK_SECRET: build-only
+          SITE_URL: https://example.com
+
+  # Each change that a site can use gets a tag. Bump "version" in package.json and add a
+  # CHANGELOG.md section in the same pull request. After the checks pass on main, this makes the tag
+  # v<version>, a GitHub release, and the release asset site-starter-v<version>.tar.gz (git archive, top
+  # folder site-starter-<version>/, no repo-only files: see .gitattributes). The laudro CLI pins that asset,
+  # so a tag is never moved or deleted (a tag ruleset blocks it).
+  release:
+    name: Tag and GitHub release
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'laudro/site-starter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Create the release if it is missing
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version exists"
+            exit 0
+          fi
+          notes=""
+          if [ -f CHANGELOG.md ]; then
+            notes="$(awk -v v="## $version" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md)"
+          fi
+          asset="site-starter-v$version.tar.gz"
+          git archive --format=tar.gz --prefix="site-starter-$version/" -o "$asset" "$GITHUB_SHA"
+          gh release create "v$version" "$asset" --target "$GITHUB_SHA" --title "v$version" --notes "${notes:-Release v$version}"

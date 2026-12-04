@@ -1,0 +1,92 @@
+/* Site look. The components read the --laudro-* variables; change them here. */
+:root {
+  --laudro-color-accent: #1f6f5c;
+  --laudro-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --site-max: 64rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--laudro-font);
+  color: var(--laudro-color-text);
+  background: var(--laudro-color-bg);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--laudro-color-accent);
+}
+
+.site-header,
+.site-footer,
+main {
+  max-width: var(--site-max);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.site-name {
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer {
+  border-top: 1px solid var(--laudro-color-border);
+  margin-top: 3rem;
+  color: var(--laudro-color-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+.hero {
+  padding: 3rem 0 2rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  margin: 0 0 0.5rem;
+  line-height: 1.1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+section {
+  margin-top: 2.5rem;
+}
