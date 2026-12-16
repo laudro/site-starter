@@ -38,6 +38,17 @@ interface Picked {
   party_size: number;
 }
 
+/** What a guest already typed in the instant form, put into the request form on a fallback. */
+export interface BookingPrefill {
+  date?: string;
+  time?: string;
+  party_size?: number;
+  name?: string;
+  email?: string;
+  phone?: string;
+  note?: string;
+}
+
 export interface BookingFormProps {
   lang: SiteLang;
   /** The site's own words for this language (`siteMessages(lang)`): plain JSON, so `src/messages` overrides show. */
@@ -52,6 +63,8 @@ export interface BookingFormProps {
   tokenUrl?: string;
   onSent?: (r: RequestCreated) => void;
   className?: string;
+  /** Start with these values (from the instant form). The form's own limits still apply. */
+  initial?: BookingPrefill;
 }
 
 /** Booking request form. Posts JSON to the site's own route; the secret stays on the server. */
@@ -64,14 +77,19 @@ export function BookingForm({
   tokenUrl = "/api/form-token",
   onSent,
   className,
+  initial,
 }: BookingFormProps) {
   const t = textsFor(lang);
   const idPrefix = useId();
   const { min: minParty, max: maxParty } = partyLimits(booking);
-  const [date, setDate] = useState("");
-  const [party, setParty] = useState(initialParty(minParty, maxParty));
+  const [date, setDate] = useState(initial?.date ?? "");
+  const [party, setParty] = useState(
+    initial?.party_size
+      ? clampParty(initial.party_size, minParty, maxParty)
+      : initialParty(minParty, maxParty),
+  );
   const [answer, setAnswer] = useState<TimesAnswer | null>(null);
-  const [time, setTime] = useState("");
+  const [time, setTime] = useState(initial?.time ?? "");
   const lastRef = useRef<Picked | null>(null);
   const [sent, setSent] = useState<Picked | null>(null);
 
@@ -80,11 +98,14 @@ export function BookingForm({
     const q = new URLSearchParams(window.location.search);
     const asked = q.get("date");
     const guests = Number(q.get("guests"));
+    if (initial) return;
     const later = setTimeout(() => {
       if (asked && days.some((x) => x.iso === asked && !x.closed)) setDate(asked);
       if (Number.isInteger(guests) && guests > 0) setParty(clampParty(guests, minParty, maxParty));
     }, 0);
     return () => clearTimeout(later);
+    // `initial` is read once, on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [days, minParty, maxParty]);
 
   const partyOk = Number.isInteger(party) && party >= minParty && party <= maxParty;
@@ -257,19 +278,44 @@ export function BookingForm({
         </Field>
       </div>
       <Field name="name" label={d.form.name} error={errors.name} idPrefix={idPrefix} d={d}>
-        {(p) => <input {...p} type="text" required autoComplete="name" maxLength={200} />}
+        {(p) => (
+            <input
+              {...p}
+              type="text"
+              required
+              autoComplete="name"
+              maxLength={200}
+              defaultValue={initial?.name ?? ""}
+            />
+          )}
       </Field>
       <div className="laudro-form__row">
         <Field name="phone" label={d.form.phone} error={errors.phone} idPrefix={idPrefix} d={d}>
-          {(p) => <input {...p} type="tel" autoComplete="tel" maxLength={40} />}
+          {(p) => (
+            <input
+              {...p}
+              type="tel"
+              autoComplete="tel"
+              maxLength={40}
+              defaultValue={initial?.phone ?? ""}
+            />
+          )}
         </Field>
         <Field name="email" label={d.form.email} error={errors.email} idPrefix={idPrefix} d={d}>
-          {(p) => <input {...p} type="email" autoComplete="email" maxLength={254} />}
+          {(p) => (
+            <input
+              {...p}
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              defaultValue={initial?.email ?? ""}
+            />
+          )}
         </Field>
       </div>
       <p className="laudro-field__note">{t.bookContactHint}</p>
       <Field name="note" label={d.form.note} error={errors.note} idPrefix={idPrefix} d={d}>
-        {(p) => <textarea {...p} rows={3} maxLength={2000} />}
+        {(p) => <textarea {...p} rows={3} maxLength={2000} defaultValue={initial?.note ?? ""} />}
       </Field>
       <Honeypot />
       <FormFooter d={d} status={status} message={message} sendLabel={d.form.sendBooking} />

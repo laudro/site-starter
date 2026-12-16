@@ -1,6 +1,6 @@
-import { bookingDayCount, bookingDays } from "@laudrohq/site-kit";
+import { bookingDayCount, bookingDays, instantFor } from "@laudrohq/site-kit";
 import type { Metadata } from "next";
-import { BookingForm } from "@/components/BookingForm";
+import { BookingPanel } from "@/components/BookingPanel";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { TrackedLink } from "@/components/track";
 import { getBooking, getBookingHours, getSite, getToday } from "@/lib/data";
@@ -36,6 +36,9 @@ export default async function BookPage({ params }: LangParams) {
   }));
   const phone = main?.phone ?? site.contact.phone;
   const takesRequests = main?.mode === "request" || main?.mode === "both";
+  // Instant booking: the location (or else the site) advertises it. Staff turn it on in the console.
+  const instant =
+    takesRequests && instantFor({ reservations: main?.reservations ?? site.reservations });
   const providerUrl = main?.mode === "provider" || main?.mode === "both" ? main.provider_url : null;
 
   return (
@@ -68,8 +71,15 @@ export default async function BookPage({ params }: LangParams) {
         ) : null}
         {takesRequests ? (
           <>
-            <p>{t.bookIntro}</p>
-            <BookingForm lang={lang} messages={siteMessages(lang)} days={days} booking={main} />
+            <p>{instant ? t.bookInstantIntro : t.bookIntro}</p>
+            <BookingPanel
+              lang={lang}
+              messages={siteMessages(lang)}
+              days={days}
+              booking={main}
+              siteReservations={site.reservations}
+              timezone={site.timezone}
+            />
           </>
         ) : null}
       </main>

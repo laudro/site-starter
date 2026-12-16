@@ -10,6 +10,11 @@ export const T = {
     fullMenu: "Kogu menüü",
     bookTitle: "Broneeri laud",
     bookIntro: "Saada broneeringusoov. Kinnitame selle telefoni või e-kirja teel.",
+    bookInstantIntro: "Vali aeg ja broneeri laud kohe. Saadame kinnituse e-kirjaga.",
+    instantUnknown: "Me ei tea veel, kas broneering õnnestus. Kontrolli e-posti või helista:",
+    instantCall: "Eelistad helistada?",
+    llmsInstant: (url: string, max: number | null) =>
+      `Kohene broneering: laud kinnitatakse kohe (${url})${max ? `, kuni ${max} inimest` : ""}. Suurema seltskonna jaoks saada broneeringusoov.`,
     bookContactHint: "Telefon või e-post on piisav. Ühe neist me vajame, et sinuga ühendust võtta.",
     guestTitle: "Sinu broneering",
     guestNotFound: "Broneeringut ei leitud. Link võib olla aegunud.",
@@ -67,6 +72,11 @@ export const T = {
     fullMenu: "Full menu",
     bookTitle: "Book a table",
     bookIntro: "Send a booking request. We confirm it by phone or email.",
+    bookInstantIntro: "Pick a time and book a table at once. We send the confirmation by email.",
+    instantUnknown: "We do not know yet if the booking went through. Check your email or call:",
+    instantCall: "Prefer to call?",
+    llmsInstant: (url: string, max: number | null) =>
+      `Instant booking: a table is confirmed at once (${url})${max ? `, for up to ${max} guests` : ""}. For a larger group, send a booking request.`,
     bookContactHint: "A phone number or an email is enough. We need one of them to reach you.",
     guestTitle: "Your booking",
     guestNotFound: "We could not find this booking. The link may have expired.",
