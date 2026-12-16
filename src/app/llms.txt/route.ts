@@ -3,9 +3,11 @@ import {
   addIsoWeeks,
   buildLlmsTxt,
   hasLunchFrom,
+  instantFor,
   isoDateIn,
   isoWeek,
 } from "@laudrohq/site-kit";
+import { textsFor } from "@/lib/lang";
 import { closedCopy } from "@/lib/paused";
 import { getLaudro } from "@/lib/laudro";
 import { HOURS_DAYS } from "@/lib/data";
@@ -70,7 +72,17 @@ export async function GET(): Promise<Response> {
         events: href("events", lang, site),
       },
     });
-    return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
+    // The kit lists booking as a request. Say so when a table is confirmed at once.
+    const loc = booking.locations[0];
+    const reservations = loc?.reservations ?? site.reservations;
+    const takesRequests = loc?.mode === "request" || loc?.mode === "both";
+    const instant =
+      takesRequests && instantFor({ reservations })
+        ? `\n${textsFor(lang).llmsInstant(href("book", lang, site), reservations?.max_party ?? null)}\n`
+        : "";
+    return new Response(`${body.replace(/\n+$/, "\n")}${instant}`, {
+      headers: { "content-type": "text/plain; charset=utf-8" },
+    });
   } catch {
     return new Response("Temporarily unavailable\n", {
       status: 503,

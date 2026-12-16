@@ -15,6 +15,7 @@ Before you change code here, read the Laudro skill: the npm package `@laudrohq/s
 - `src/app/[lang]/`: pages. `et` is the default language, `en` is the second.
 - `src/app/api/`: the site's own server routes. The browser posts forms here. These routes call Laudro with the secret.
   - `booking`, `event-request`, `contact`: form handlers (`createFormHandler` from the site kit).
+  - `reservations`, `reservations/availability`: instant booking (`createReservationHandler`, `createReservationAvailabilityHandler`). The browser sends an `Idempotency-Key`.
   - `form-token`: signs the anti-spam form token.
   - `revalidate`, `laudro-webhook`: content webhooks. They verify the signature, then clear the cache.
   - `laudro-preview`: draft preview mode.
@@ -27,7 +28,8 @@ Before you change code here, read the Laudro skill: the npm package `@laudrohq/s
 
 - The site secret stays on the server. Never import `src/lib/laudro.ts` into a client component. Never add a `NEXT_PUBLIC_` variable with a secret.
 - The browser never calls the Laudro API. It calls `src/app/api/*`.
-- A booking is a request, not a confirmed reservation. The text must say so.
+- A booking request is a request, not a confirmed reservation. The text must say so. Only the instant form (`InstantBookingForm`) may say "booked", and only after the API answered `confirmed`.
+- Instant booking: `BookingPanel` shows the instant form when `instantFor(location)` (or else the site) is true and the location takes requests. Otherwise the request form shows, unchanged. Never decide this in the browser from a guess. On `too_large` or `unavailable` the form shows the request form. Keep one idempotency key per form open; never resubmit with a new key after an unknown outcome.
 - Show only the allergens the API sends.
 - Read every restaurant text, price and opening hour from the API. Do not hard-code them.
 - Use the location `timezone` for hours and "open now".

@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@laudrohq/sdk':
-        specifier: ^0.10.3
-        version: 0.10.3
+        specifier: ^0.11.0
+        version: 0.11.0
       '@laudrohq/site-kit':
-        specifier: ^0.12.3
-        version: 0.12.3(next@16.4.6(@babel/core@7.29.17)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: ^0.13.0
+        version: 0.13.0(next@16.4.6(@babel/core@7.29.17)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.17)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -379,12 +379,12 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@laudrohq/sdk@0.10.3':
-    resolution: {integrity: sha512-9ov9WVfW8hgNnTVOyT2jVmMXD+L4h3nVhjYtli4zrQa/dkkW8NSVePpU8T4L4noWacY8ImSrnNgLktm2pe8FdQ==}
+  '@laudrohq/sdk@0.11.0':
+    resolution: {integrity: sha512-Ityw1qEOlJX8YzqkT8Bn1z+tO0N1Nf0hDGAI8hqem5vLk1DefLXli+p7Re1CMFdkEWAgqO9mPz+3TYSLIyhlNg==}
     engines: {node: '>=22.12.0'}
 
-  '@laudrohq/site-kit@0.12.3':
-    resolution: {integrity: sha512-i2NqHacyoddd/Pg224jyE7Zv4JNE3tuChXTulfXr81dj9PCs98kJ8kJUWrfSzhOObiNhPa7V7yUIOlxoZSKVzw==}
+  '@laudrohq/site-kit@0.13.0':
+    resolution: {integrity: sha512-/dQZYYCl3mxWnCmSZMBi093karRmH1h+Pe2OeXdM0v/gGdLnOxlXVnrYMQ0iOCmTrSBkCnDftGkCeKcsiXWVTw==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       next: '>=16'
@@ -2568,15 +2568,15 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@laudrohq/sdk@0.10.3':
+  '@laudrohq/sdk@0.11.0':
     dependencies:
       server-only: 0.0.1
       zod: 4.6.7
 
-  '@laudrohq/site-kit@0.12.3(next@16.4.6(@babel/core@7.29.17)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@laudrohq/site-kit@0.13.0(next@16.4.6(@babel/core@7.29.17)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@date-fns/tz': 1.5.0
-      '@laudrohq/sdk': 0.10.3
+      '@laudrohq/sdk': 0.11.0
       date-fns: 4.4.0
       next: 16.4.6(@babel/core@7.29.17)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
