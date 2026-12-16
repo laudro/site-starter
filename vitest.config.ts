@@ -3,8 +3,6 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
-    // The linked site-kit (temporary override) has its own react; use one copy.
-    dedupe: ["react", "react-dom"],
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
       // `server-only` throws outside a React Server environment. Tests run in plain Node.

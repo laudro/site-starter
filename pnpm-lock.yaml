@@ -4,9 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@laudrohq/site-kit': link:../site-kit
-
 importers:
 
   .:
@@ -15,8 +12,8 @@ importers:
         specifier: ^0.11.0
         version: 0.11.0
       '@laudrohq/site-kit':
-        specifier: link:../site-kit
-        version: link:../site-kit
+        specifier: ^0.13.0
+        version: 0.13.0(next@16.4.6(@babel/core@7.29.17)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.17)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -136,6 +133,9 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
+
+  '@date-fns/tz@1.5.0':
+    resolution: {integrity: sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg==}
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -382,6 +382,13 @@ packages:
   '@laudrohq/sdk@0.11.0':
     resolution: {integrity: sha512-Ityw1qEOlJX8YzqkT8Bn1z+tO0N1Nf0hDGAI8hqem5vLk1DefLXli+p7Re1CMFdkEWAgqO9mPz+3TYSLIyhlNg==}
     engines: {node: '>=22.12.0'}
+
+  '@laudrohq/site-kit@0.13.0':
+    resolution: {integrity: sha512-/dQZYYCl3mxWnCmSZMBi093karRmH1h+Pe2OeXdM0v/gGdLnOxlXVnrYMQ0iOCmTrSBkCnDftGkCeKcsiXWVTw==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      next: '>=16'
+      react: '>=19'
 
   '@next/env@16.4.6':
     resolution: {integrity: sha512-SunBjJ6t+oBtecS3dTjdVuMhUogP5wD/vrGL5EVuQYM1iS4O5ilL51HkiJ3sPjMzRHiCChvr4dbaSJbR7F3lxA==}
@@ -966,6 +973,9 @@ packages:
   data-view-byte-offset@1.0.1:
     resolution: {integrity: sha512-BS8PfmtDGnrgYdOonGZQdLZslWIeCGFP9tpan0hi1Co2Zr2NKADsvGYA8XxuG/4UWgJ6Cjtv+YJnB6MM69QGlQ==}
     engines: {node: '>= 0.4'}
+
+  date-fns@4.4.0:
+    resolution: {integrity: sha512-+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==}
 
   debug@3.2.7:
     resolution: {integrity: sha512-CFjzYYAi4ThfiQvizrFQevTTXHtnCqWfe7x1AhgEscTz6ZbLbfoLRLPugTQyBth6f8ZERVUSyWHFD/7Wu4t1XQ==}
@@ -2362,6 +2372,8 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
+  '@date-fns/tz@1.5.0': {}
+
   '@emnapi/runtime@1.11.3':
     dependencies:
       tslib: 2.9.1
@@ -2558,6 +2570,16 @@ snapshots:
 
   '@laudrohq/sdk@0.11.0':
     dependencies:
+      server-only: 0.0.1
+      zod: 4.6.7
+
+  '@laudrohq/site-kit@0.13.0(next@16.4.6(@babel/core@7.29.17)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@date-fns/tz': 1.5.0
+      '@laudrohq/sdk': 0.11.0
+      date-fns: 4.4.0
+      next: 16.4.6(@babel/core@7.29.17)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
       server-only: 0.0.1
       zod: 4.6.7
 
@@ -3095,6 +3117,8 @@ snapshots:
       call-bound: 1.0.4
       es-errors: 1.3.0
       is-data-view: 1.0.2
+
+  date-fns@4.4.0: {}
 
   debug@3.2.7:
     dependencies:
